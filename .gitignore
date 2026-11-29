@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large artefacts never go in Git (see framework section 8)
+data/raw/
+data/features/
+data/robustness/
+*.flac
+*.wav
+*.mp3
+*.pt
+*.pth
+experiments/*/
+!experiments/.gitkeep

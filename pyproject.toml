@@ -1,0 +1,12 @@
+[project]
+name = "audioguard"
+version = "0.2.0"
+description = "Audio deepfake / voice-cloning detection research prototype (CNN, CNN-BiLSTM-Attention, optional Wav2Vec2/WavLM)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120

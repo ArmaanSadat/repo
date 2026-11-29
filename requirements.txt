@@ -1,0 +1,18 @@
+torch>=2.2
+torchaudio>=2.2
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+seaborn
+soundfile
+pyyaml
+tabulate
+fastapi
+uvicorn
+python-multipart
+pytest
+httpx
+# Optional: only needed for the Wav2Vec 2.0 / WavLM comparison (Phase 7)
+# transformers>=4.40
