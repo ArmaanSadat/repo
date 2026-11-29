@@ -1,0 +1,12 @@
+# Experiment B - cross-corpus generalisation.
+# Train on ASVspoof LA train + WaveFake train; select on LA dev + WaveFake dev; report on
+# In-the-Wild WITHOUT tuning on its labels (run once, after model selection).
+# data.never_train enforces that InTheWild cannot slip into train/dev.
+experiment:
+  name: expB_cross_corpus
+  train: {dataset: [ASVspoof2019_LA, WaveFake], partition: [train]}
+  dev:   {dataset: [ASVspoof2019_LA, WaveFake], partition: [dev]}
+  tests:
+    in_the_wild:   {dataset: [InTheWild]}
+    la_eval:       {dataset: [ASVspoof2019_LA], partition: [eval]}
+    wavefake_test: {dataset: [WaveFake], partition: [test]}

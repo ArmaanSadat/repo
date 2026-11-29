@@ -1,0 +1,18 @@
+# Pipeline smoke test on the synthetic stand-in corpus (src/data/synthetic.py).
+# Proves the plumbing works; says NOTHING about real-speech performance.
+experiment:
+  name: smoke_synthetic
+  train: {dataset: [Synthetic], partition: [train]}
+  dev:   {dataset: [Synthetic], partition: [dev]}
+  tests:
+    seen_generators:   {dataset: [Synthetic], partition: [test_seen]}
+    unseen_generator:  {dataset: [Synthetic], partition: [test_unseen]}
+audio:
+  clip_seconds: 2.0
+  max_windows: 3
+training:
+  epochs: 6
+  batch_size: 16
+  num_workers: 0
+  patience: 6
+  dev_max_windows: 1

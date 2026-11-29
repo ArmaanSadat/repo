@@ -1,0 +1,8 @@
+# Experiment C (no WaveFake): unseen attacks. Build the manifest with scripts/make_attack_split.py first.
+experiment:
+  name: expC_unseen_attacks
+  train: {dataset: [ASVspoof2019_LA], partition: [train]}
+  dev:   {dataset: [ASVspoof2019_LA], partition: [dev]}
+  tests:
+    seen_attacks:   {dataset: [ASVspoof2019_LA], partition: [test_seen]}
+    unseen_attacks: {dataset: [ASVspoof2019_LA], partition: [test_unseen]}

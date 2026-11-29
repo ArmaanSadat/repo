@@ -1,0 +1,10 @@
+# Experiment A - official ASVspoof 2019 LA benchmark.
+# Train on LA train, tune/select on LA dev, report on the official LA eval partition.
+# LA eval uses attacks A07-A19 that do not appear in train/dev, so it is also a (mild)
+# unseen-generator test.
+experiment:
+  name: expA_official
+  train: {dataset: [ASVspoof2019_LA], partition: [train]}
+  dev:   {dataset: [ASVspoof2019_LA], partition: [dev]}
+  tests:
+    la_eval: {dataset: [ASVspoof2019_LA], partition: [eval]}

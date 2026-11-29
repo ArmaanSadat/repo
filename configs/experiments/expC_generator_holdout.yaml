@@ -1,0 +1,15 @@
+# Experiment C - held-out generator.
+# First create the split (reserves generators entirely for testing):
+#   python -m src.data.splits --manifest data/manifest.csv --dataset WaveFake \
+#       --holdout ljspeech_melgan_large,ljspeech_full_band_melgan --out data/manifest_holdout.csv
+# (generator ids = WaveFake sub-directory names; check `ls generated_audio` and pick families
+#  deliberately, e.g. hold out one vocoder family, not random directories.)
+# Then:  python -m src.training.train --config configs/experiments/expC_generator_holdout.yaml \
+#            --manifest data/manifest_holdout.csv --out experiments/expC
+experiment:
+  name: expC_generator_holdout
+  train: {dataset: [WaveFake], partition: [train]}
+  dev:   {dataset: [WaveFake], partition: [dev]}
+  tests:
+    wavefake_seen_generators:   {dataset: [WaveFake], partition: [test_seen]}
+    wavefake_unseen_generators: {dataset: [WaveFake], partition: [test_unseen]}

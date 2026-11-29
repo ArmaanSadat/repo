@@ -1,0 +1,66 @@
+# AudioGuard default configuration. Experiment configs (configs/experiments/*.yaml)
+# are deep-merged over this file; any key can also be overridden on the command line
+# with  --set section.key=value
+# NOTE: these are starting points from the framework, not tuned truths.
+
+audio:
+  sample_rate: 16000
+  clip_seconds: 4.0        # training / scoring window length
+  max_windows: 8           # max windows averaged per recording at evaluation / inference
+  max_duration_seconds: 120  # API upload limit
+
+features:
+  type: logmel             # logmel | lfcc
+  n_fft: 512
+  win_length: 400          # 25 ms @ 16 kHz
+  hop_length: 160          # 10 ms
+  n_mels: 80
+  f_min: 20
+  f_max: 8000
+  n_lfcc: 60
+  normalize: utterance     # utterance (per-clip mean/std, removes gain cue) | none
+
+model:
+  name: cnn_bilstm_attn    # cnn | cnn_bilstm | cnn_bilstm_attn | wav2vec2 | wavlm
+  channels: [16, 32, 64, 64]
+  pools: [[2, 2], [2, 2], [2, 1], [2, 1]]   # (freq, time) pooling per conv block
+  dropout: 0.3
+  lstm_hidden: 128
+  lstm_layers: 1
+  attn_dim: 64
+  pretrained:
+    name: facebook/wav2vec2-base    # or microsoft/wavlm-base
+    freeze: true
+    tiny: false                     # random-init tiny config; for unit tests only
+
+training:
+  seed: 1337
+  deterministic: false
+  epochs: 20
+  batch_size: 32
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: cosine        # cosine | none
+  grad_clip: 5.0
+  amp: true                # only used on CUDA
+  num_workers: 2
+  class_weight: auto       # auto (pos_weight from train counts) | none
+  patience: 5              # early stopping on dev EER
+  dev_max_windows: 1       # windows per dev file during training (speed)
+
+augmentation:              # TRAINING DATA ONLY
+  enabled: true
+  p: 0.5
+  ops: [noise, reverb, gain]   # keep resample/lowpass/mulaw/mp3 unseen for robustness tests
+  snr_db: [10, 30]
+
+evaluation:
+  bootstrap: 200           # bootstrap resamples for the EER 95% CI on each test set (0 = off)
+
+data:
+  # corpora that must never be used for training / model selection (framework sec. 3)
+  never_train: [InTheWild]
+
+paths:
+  manifest: data/manifest.csv
+  output_dir: experiments/run

@@ -1,0 +1,9 @@
+# Experiment B (no WaveFake): train/select on ASVspoof 2019 LA only, evaluate once on In-the-Wild (external).
+# data.never_train keeps InTheWild out of train/dev.
+experiment:
+  name: expB_asvspoof_to_itw
+  train: {dataset: [ASVspoof2019_LA], partition: [train]}
+  dev:   {dataset: [ASVspoof2019_LA], partition: [dev]}
+  tests:
+    in_the_wild: {dataset: [InTheWild]}
+    la_eval:     {dataset: [ASVspoof2019_LA], partition: [eval]}
